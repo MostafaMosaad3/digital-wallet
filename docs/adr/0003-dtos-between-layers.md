@@ -12,9 +12,14 @@ Use immutable (`readonly`) DTOs:
 - `ParsedTransaction`: reference, amount in minor units, bank date, metadata.
 - `TransferData`: the details needed to build the payment XML.
 
-DTOs validate their own values when created, and this is the only place they are
-validated. For `TransferData`, that means required fields, a positive amount and
-a valid date. Code that receives a DTO can trust it and does not check again.
+Each value is validated in one place:
+
+- The bank parsers validate incoming lines. `ParsedTransaction` only carries the
+  result.
+- `TransferData` validates the payment details when created: required fields, a
+  positive amount and a valid date.
+
+Code that receives a DTO can trust it and does not check again.
 
 ## Alternatives considered
 
