@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'webhooks' => [
+        'secrets' => [
+            'paytech' => env('PAYTECH_WEBHOOK_SECRET', ''),
+            'acme' => env('ACME_WEBHOOK_SECRET', ''),
+        ],
+    ],
+
 ];

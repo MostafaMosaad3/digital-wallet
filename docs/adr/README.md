@@ -13,3 +13,4 @@ The design decisions for the Digital Wallet challenge, agreed before implementat
 | 0007 | [Failed chunks and webhook statuses](0007-failed-chunks-and-statuses.md)       |
 | 0008 | [Sweeper for stuck work](0008-sweeper-for-stuck-work.md)                       |
 | 0009 | [Pause and resume ingestion](0009-pause-and-resume.md)                         |
+| 0010 | [Verify webhook signatures](0010-webhook-signature.md)                       |
