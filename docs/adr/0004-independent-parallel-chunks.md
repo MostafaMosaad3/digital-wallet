@@ -23,8 +23,10 @@ tracked only by Laravel's `job_batches` table. We do not add our own chunks tabl
    - runs in its own database transaction,
    - has its own retries, and is safe to run again,
    - does not depend on any other chunk.
-5. The batch's `finally` step sets the webhook's final status from the batch's
-   counts (`total_jobs`, `failed_jobs`), as described in ADR 0007.
+5. The batch's `finally` step queues a `FinishWebhook` job, which has its own
+   retries. It sets the final status (ADR 0007) from `total_jobs` and the number of
+   `failed_job_ids`. It does not use `failed_jobs`, because Laravel does not lower
+   that count when a retried job succeeds.
 
 Chunks run **in parallel** when several queue workers are running.
 
@@ -50,5 +52,5 @@ Chunks run **in parallel** when several queue workers are running.
 - Parallelism needs several workers; with one worker, chunks run one at a time.
 - Parallel chunks can deadlock; chunk jobs retry with backoff.
 - Parallel safety is tested with real workers on MySQL, not with the sync queue.
-- If `finally` does not run again after a retried chunk succeeds, the sweeper
+- `finally` does not run again after a retried chunk succeeds, so the sweeper
   updates the status (ADR 0008).

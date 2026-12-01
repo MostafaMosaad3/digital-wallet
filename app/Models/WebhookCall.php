@@ -33,6 +33,11 @@ class WebhookCall extends Model
         ];
     }
 
+    public function lines(): array
+    {
+        return preg_split('/\R/', trim($this->raw_body));
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
