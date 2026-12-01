@@ -10,13 +10,16 @@ crashes after claiming it, or its status is not updated after a retry.
 A scheduled `webhooks:sweep` command runs every 5 minutes. It skips everything
 while ingestion is paused (ADR 0009).
 
-| Webhook state                                        | Action                         |
-|------------------------------------------------------|--------------------------------|
-| `pending` for more than 10 minutes                   | Queue it again                 |
-| `processing` with no `batch_id` for more than 10 minutes | Set it back to `pending`   |
-| Any status whose batch has finished                  | Calculate its status again     |
+| Webhook state                                                   | Action                           |
+|-----------------------------------------------------------------|----------------------------------|
+| `pending` for more than 10 minutes                              | Queue it again                   |
+| `processing` for more than 10 minutes and its batch never started | Set it back to `pending` and queue it |
+| Not `processed`, and its batch has finished                     | Calculate its status again       |
 
-Both time limits are configurable.
+A batch never started if there is no `batch_id`, the batch does not exist or it has
+no jobs. A batch has finished when its pending jobs are only the failed ones.
+
+The time limit is set with `--minutes`.
 
 ## Alternatives considered
 
